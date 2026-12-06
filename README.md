@@ -1,45 +1,32 @@
-# shengka-loon
-LOON自动签到插件集合
+# 声荐小助手 Surge 模块（通用版）
 
-## 插件列表
+适用于 **Surge iOS** 的通用版「声荐小助手」自动化模块：支持自动抓取个人微信 Token（Cookie），并定时完成**领取小红花**与**每日抽奖**。
 
-### 1. 声荐签到
-- 文件: `shengka_daily.plugin`
-- 描述: iOS听书应用声荐的自助签到
+## 文件说明
 
-### 2. 天天象棋自动签到
-- 目录: `ttxq-autocheckin/`
-- 描述: 微信小程序天天象棋的自动签到和奖励领取
-- 功能:
-  - 每日自动签到
-  - 自动领取多个日常奖励
-  - 支持定时执行（每天上午9点）
-  - 详细日志和通知
+- `shengjian.sgmodule`：Surge 模块文件（含 `http-request` 抓包规则、`cron` 定时任务、`MITM` 域名）。
+- `shengjian.js`：统一脚本（自动区分抓包写入 `$persistentStore` 与定时执行任务，不含任何个人隐私凭据）。
 
-#### 文件说明
-- `TTXQ_AutoCheckin_Improved.plugin` - 主插件文件（推荐）
-- `TTXQ_AutoCheckin.plugin` - 原始插件文件（包含所有请求）
-- `TTXQ_AutoCheckin.js` - JavaScript脚本文件
-- `TTXQ_Config.conf` - LOON配置文件示例
-- `README.md` - 详细说明文档
-- `INSTALL.md` - 安装指南
+## 一键安装
 
-#### 安装方法
-1. 打开LOON应用，进入「插件」页面
-2. 点击右上角「+」添加插件
-3. 使用以下URL安装：
-   ```
-   https://raw.githubusercontent.com/FinnerGit/shengka-loon/main/ttxq-autocheckin/TTXQ_AutoCheckin_Improved.plugin
-   ```
+在 Surge →「模块」→「安装新模块」中填入以下链接并启用：
 
-#### 注意事项
-- 需要开启微信小程序的网络请求抓取权限
-- 确保LOON的MITM功能正常工作
-- 首次使用建议开启调试模式查看日志
+```text
+https://raw.githubusercontent.com/FinnerGit/shengka-loon/main/shengjian.sgmodule
+```
 
-## 开发说明
-这些插件基于实际抓包记录生成，确保请求的真实性。
+或点击 Surge 一键安装链接：
 
-## 更新日志
-- 2026-04-11: 添加天天象棋自动签到插件
-- 初始版本: 声荐签到插件
+`surge:///install-module?url=https%3A%2F%2Fraw.githubusercontent.com%2FFinnerGit%2Fshengka-loon%2Fmain%2Fshengjian.sgmodule`
+
+## 使用步骤
+
+1. **安装模块**：在 Surge →「模块」→「安装新模块」，输入 `shengjian.sgmodule` 的 Raw 链接并启用。
+2. **开启 MITM**：确保 Surge 已开启 **MITM** 并已安装信任 Surge CA 证书。
+3. **提取 Cookie/Token**：打开微信 → 进入「声荐小助手」小程序任意页面，收到 **「Cookie/Token 获取成功」** 通知即可。
+4. **自动/手动签到**：模块默认每天 **10:00** 自动执行任务；也可在 Surge →「脚本」→「声荐小助手-每日任务」手动点击执行测试。
+
+## 常见问题
+
+- **提示「凭据已失效 (HTTP 401/403)」**：重新打开一次「声荐小助手」小程序即可自动刷新 Token。
+- **无法触发抓取通知**：检查 Surge 首页是否已开启 MITM，以及 `[MITM]` 中是否包含 `xcx.myinyun.com:4438`。
