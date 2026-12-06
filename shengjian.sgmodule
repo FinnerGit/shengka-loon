@@ -1,0 +1,10 @@
+#!name=声荐小助手（自动获取Cookie+每日任务）
+#!desc=自动提取微信小程序「声荐小助手」Token/Cookie，并定时领取小红花与每日抽奖（通用版）
+#!system=ios
+
+[Script]
+声荐小助手-获取Cookie = type=http-request, pattern=^https:\/\/xcx\.myinyun\.com:4438\/napi\/, script-path=https://raw.githubusercontent.com/FinnerGit/shengka-loon/main/shengjian.js, requires-body=false, timeout=10
+声荐小助手-每日任务 = type=cron, cronexpr="0 10 * * *", wake-system=1, script-path=https://raw.githubusercontent.com/FinnerGit/shengka-loon/main/shengjian.js, timeout=30
+
+[MITM]
+hostname = %APPEND% xcx.myinyun.com:4438
