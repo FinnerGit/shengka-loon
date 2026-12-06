@@ -3,8 +3,8 @@
 #!system=ios
 
 [Script]
-声荐小助手-获取Cookie = type=http-request, pattern=^https:\/\/xcx\.myinyun\.com:4438\/napi\/, script-path=https://raw.githubusercontent.com/FinnerGit/shengka-loon/main/shengjian.js, requires-body=false, timeout=10
-声荐小助手-每日任务 = type=cron, cronexpr="0 10 * * *", wake-system=1, script-path=https://raw.githubusercontent.com/FinnerGit/shengka-loon/main/shengjian.js, timeout=30
+声荐小助手-获取Cookie = type=http-request, pattern=^https:\/\/xcx\.myinyun\.com:4438\/napi\/, script-path=https://raw.githubusercontent.com/FinnerGit/shengka-loon/main/shengjian_cookie.js, requires-body=false, timeout=10
+声荐小助手-每日任务 = type=cron, cronexpr="0 10 * * *", wake-system=1, script-path=https://raw.githubusercontent.com/FinnerGit/shengka-loon/main/shengjian_task.js, timeout=30
 
 [MITM]
 hostname = %APPEND% xcx.myinyun.com:4438
